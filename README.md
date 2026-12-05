@@ -108,3 +108,9 @@ http://localhost:8000.
 
 ## Pull Requests
 
+Team collaboration: each partner added a `statistics.html` page to the other's repository through a Pull Request.
+
+| Direction | Pull Request | Author |
+|---|---|---|
+| Incoming (merged into this repo) | https://github.com/venya72348/vistula-task-manager-extended/pull/1 | Vladyslav72920 (72920) |
+| Outgoing (my PR, merged into partner's repo) | https://github.com/Vladyslav72920/vistula-task-manager-extended/pull/1 | venya72348 (72348) |
