@@ -27,6 +27,7 @@ main { max-width: 800px; margin: 0 auto; padding: 16px; }
 .card h2 { margin-top: 0; font-size: 1.1rem; }
 
 label { display: block; margin-bottom: 10px; font-size: 0.9rem; }
+input[type="color"] { width: 60px; height: 36px; padding: 2px; }
 input, textarea, select {
   display: block;
   width: 100%;
@@ -73,8 +74,9 @@ button.danger { background: #c0392b; }
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 0;
+  padding: 10px 0 10px 10px;
   border-bottom: 1px solid #eee;
+  border-left: 6px solid transparent; /* color is set per task in app.js */
 }
 .task-list input[type="checkbox"] { width: auto; margin-top: 4px; }
 .task-info { flex: 1; }

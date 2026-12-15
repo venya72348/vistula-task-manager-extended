@@ -3,6 +3,7 @@
 let config = null;        // loaded from config.json
 let categories = [];      // cached list of categories
 let editingTaskId = null; // id of the task being edited, or null when adding
+const DEFAULT_COLOR = '#3b82f6'; // used when a task has no color
 
 // ---------- Helpers ----------
 
@@ -121,6 +122,8 @@ function renderTasks(tasks) {
   for (const task of tasks) {
     const li = document.createElement('li');
     if (task.completed) li.classList.add('done');
+    // colored stripe on the left side of the task
+    li.style.borderLeftColor = task.color || DEFAULT_COLOR;
 
     // checkbox to toggle completed
     const checkbox = document.createElement('input');
@@ -175,7 +178,8 @@ async function saveTask(event) {
   const task = {
     title: document.getElementById('task-title').value.trim(),
     description: document.getElementById('task-description').value.trim(),
-    category_id: categoryValue ? Number(categoryValue) : null
+    category_id: categoryValue ? Number(categoryValue) : null,
+    color: document.getElementById('task-color').value
   };
   if (!task.title) {
     showStatus('Title is required.', 'error');
@@ -226,6 +230,7 @@ function startEdit(task) {
   document.getElementById('task-title').value = task.title;
   document.getElementById('task-description').value = task.description || '';
   document.getElementById('task-category').value = task.category_id || '';
+  document.getElementById('task-color').value = task.color || DEFAULT_COLOR;
   document.getElementById('task-form-title').textContent = 'Edit task';
   document.getElementById('task-submit').textContent = 'Save changes';
   document.getElementById('task-cancel').hidden = false;

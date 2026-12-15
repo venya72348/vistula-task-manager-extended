@@ -15,8 +15,13 @@ create table if not exists tasks (
   title       text not null,
   description text,
   completed   boolean default false,
-  category_id bigint references categories(id)
+  category_id bigint references categories(id),
+  color       text default '#3b82f6' check (color ~ '^#[0-9a-fA-F]{6}$')
 );
+
+-- If the tasks table already exists, add the color column with:
+-- alter table tasks add column if not exists color text default '#3b82f6'
+--   check (color ~ '^#[0-9a-fA-F]{6}$');
 
 -- 2. Seed data ---------------------------------------------------------
 

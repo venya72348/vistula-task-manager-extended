@@ -12,6 +12,7 @@ and the Supabase REST API (no backend, no build step).
 - Tasks: list, create, edit, mark as completed / incomplete, delete
 - Categories: list, create; choose a category when creating a task, change it when editing
 - The category name is shown next to every task
+- Each task has a color (color picker in the form), shown as a stripe next to the task
 - Filters by category and by status, which can be combined (e.g. *Incomplete* + *University*)
 - Status / error message area
 - All data is stored in Supabase (PostgreSQL)
@@ -45,6 +46,7 @@ and the Supabase REST API (no backend, no build step).
 | `description` | text | optional |
 | `completed` | boolean | default `false` |
 | `category_id` | bigint | **foreign key** → `categories(id)` |
+| `color` | text | hex color like `#3b82f6`, default `#3b82f6`, checked by a `check` constraint |
 
 ### Relationship: one-to-many
 
@@ -90,7 +92,7 @@ curl "$URL/tasks?select=*,categories(name)&category_id=eq.1&completed=eq.false" 
 # Create a task
 curl -X POST "$URL/tasks" -H "apikey: $KEY" \
   -H "Content-Type: application/json" -H "Prefer: return=representation" \
-  -d '{"title":"New task","description":"Example","category_id":1}'
+  -d '{"title":"New task","description":"Example","category_id":1,"color":"#e74c3c"}'
 
 # Update a task (mark task 1 as completed)
 curl -X PATCH "$URL/tasks?id=eq.1" -H "apikey: $KEY" \
